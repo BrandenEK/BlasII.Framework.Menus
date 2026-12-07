@@ -82,10 +82,12 @@ internal class MenuComponent : MonoBehaviour
     /// </summary>
     private void HandleTab()
     {
-        if (_clickedSetting == null || !_clickedSetting.AllowTab)
+        if (_clickables.Count == 0)
             return;
 
-        int currIdx = _clickables.IndexOf(_clickedSetting);
+        int currIdx = _clickedSetting == null || !_clickedSetting.AllowTab
+            ? _clickables.Count
+            : _clickables.IndexOf(_clickedSetting);
         DeselectCurrentOption();
 
         while (true)
